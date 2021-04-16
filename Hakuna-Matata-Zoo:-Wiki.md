@@ -92,7 +92,7 @@ The custom queries were used on the following pages:
 * Home
 
 
-* Miscellaneous
+* Miscellaneous\
 `<?php`
     `$eventposts = new WP_Query(array(`
         `'posts_per_page' => 3,`
@@ -101,7 +101,7 @@ The custom queries were used on the following pages:
     `));`
 `?>`
 
-* Hakuna Matata Festival
+* Hakuna Matata Festival\
 `<?php`
     `$eventposts = new WP_Query(array(`
         `'posts_per_page' => 3,`
@@ -110,7 +110,7 @@ The custom queries were used on the following pages:
     `));`
 `?>`
 
-* Wildlife Conservation March
+* Wildlife Conservation March\
 `<?php`
     `$eventposts = new WP_Query(array(`
         `'posts_per_page' => 3,`
@@ -119,13 +119,43 @@ The custom queries were used on the following pages:
     `));`
 `?>`
 
-* Kids Day Out
+* Kids Day Out\
 `<?php`
     `$eventposts = new WP_Query(array(`
         `'posts_per_page' => 3,`
         `'post_type' => 'event',`
         `'category_name' => 'kids-day-out'`
     `));`
+`?>`
+
+* Animal\
+`<?php`
+`$relatedLocation = get_field('locations');`
+`$theme = get_field('color', $relatedLocation[0]);	`
+
+
+`$pageBannerImage = get_field('theme_image', $relatedLocation[0]);`
+`?>`
+
+* Animal Information\
+`<?php`
+`$relatedLocation = get_field('locations');`
+
+
+`$pageBannerImage = get_field('theme_image', $relatedLocation[0]);`
+`$theme = get_field('color', $relatedLocation[0]);		`
+
+`$homepagePosts = new WP_Query(array(`
+    `'post_type' => 'animal',`
+    `'meta_query' => array(`
+        `array(`
+            `'key' => 'related_animal_information',`
+            `'compare' => 'LIKE',`
+            `'value' => '"' . get_the_ID() . '"'`
+        `)`
+    `)`
+`));`
+`wp_reset_postdata();`
 `?>`
 
 ### User Roles
